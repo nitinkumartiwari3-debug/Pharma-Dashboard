@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharma Distribution Intelligence Dashboard</title>
+<style>
+:root{--green:#16834a;--green2:#e8f5ed;--blue:#2563eb;--ink:#17212b;--muted:#718096;--line:#e7edf1;--bg:#f5f7f9;--white:#fff;--red:#dc4545;--amber:#d99118}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.layout{display:flex;min-height:100vh}.sidebar{width:248px;background:#fff;border-right:1px solid var(--line);padding:22px 14px;position:fixed;inset:0 auto 0 0;overflow:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 24px;font-weight:750;font-size:15px}.logo{width:34px;height:34px;border-radius:10px;background:var(--green);color:white;display:grid;place-items:center;font-size:18px}
+.navlabel{font-size:10px;color:#9aa5b1;letter-spacing:1.2px;font-weight:700;padding:14px 12px 7px}.nav{display:flex;gap:11px;align-items:center;padding:10px 12px;border-radius:8px;color:#536170;margin:2px 0;cursor:pointer;font-size:13px}.nav.active{background:var(--green2);color:var(--green);font-weight:700}.nav:hover{background:#f3f7f5}.nav .ico{width:18px;text-align:center;font-size:16px}.subnav{padding-left:40px;font-size:12px;color:#84909b}
+.main{margin-left:248px;width:calc(100% - 248px);padding:24px 28px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px}.crumb{font-size:12px;color:var(--muted);margin-bottom:4px}.title{font-size:24px;font-weight:750;letter-spacing:-.5px}.topright{display:flex;align-items:center;gap:10px}.search{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:#84909b;min-width:180px}.profile{display:flex;align-items:center;gap:9px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:10px}.avatar{width:30px;height:30px;border-radius:50%;background:#dcefe4;color:var(--green);display:grid;place-items:center;font-weight:700}
+.demo{font-size:10px;color:#8b620e;background:#fff4d8;padding:5px 8px;border-radius:6px;font-weight:700;letter-spacing:.5px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);padding:12px;border-radius:12px;margin-bottom:18px}.filter{border:1px solid #e1e7ec;background:#fff;padding:8px 11px;border-radius:8px;color:#485666;font-size:12px}.filter strong{color:#25313d}.filterbtn{margin-left:auto;background:var(--green);color:white;border:0;border-radius:8px;padding:9px 13px;font-weight:650;cursor:pointer}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.sectionhead h2{font-size:15px;margin:0;font-weight:750}.sectionhead small{color:var(--muted)}
+.grid{display:grid;gap:13px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.kpi-label{font-size:12px;color:#6e7b88;display:flex;justify-content:space-between;gap:8px}.kpi-value{font-size:24px;font-weight:760;letter-spacing:-.7px;margin:8px 0 7px}.trend{font-size:11px;color:var(--green);font-weight:650}.trend.down{color:var(--red)}.trend span{color:#8a96a2;font-weight:400;margin-left:4px}.spark{height:26px;width:72px}
+.charts{grid-template-columns:1.65fr 1fr}.chartcard{padding:18px}.charttitle{font-weight:750;font-size:14px}.chartsub{color:var(--muted);font-size:11px;margin-top:3px}.chart{height:250px;margin-top:16px;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.legend{display:flex;gap:16px;color:#6d7a87;font-size:11px;margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.lower{grid-template-columns:1.3fr 1fr}.tablecard{padding:0;overflow:hidden}.tablehead{padding:17px 18px;display:flex;justify-content:space-between;align-items:center}.tablehead h3{font-size:14px;margin:0}.tablehead button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 9px;color:#596776;font-size:11px;cursor:pointer}
+table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;background:#fafbfc;color:#83909b;font-size:10px;letter-spacing:.4px;font-weight:700;padding:11px 15px;border-top:1px solid var(--line)}td{padding:12px 15px;border-top:1px solid #edf1f4;font-size:12px}tbody tr:hover{background:#fafcfb}.company{display:flex;align-items:center;gap:9px;font-weight:650}.mini-logo{width:27px;height:27px;border-radius:7px;background:#eef4ff;color:#3164c9;display:grid;place-items:center;font-size:10px;font-weight:750}.positive{color:var(--green);font-weight:700}.negative{color:var(--red);font-weight:700}.pill{padding:4px 7px;border-radius:5px;font-size:10px;font-weight:700}.pill.good{background:#e6f5ec;color:#18834a}.pill.warn{background:#fff3d9;color:#ad7712}.pill.bad{background:#fdeaea;color:#c43e3e}
+.alertlist{display:flex;flex-direction:column;gap:12px}.alert{display:flex;gap:11px;align-items:flex-start}.alerticon{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex-shrink:0}.alerticon.red{background:#ffeded;color:#d34b4b}.alerticon.amber{background:#fff3dc;color:#bb8017}.alerticon.blue{background:#eaf1ff;color:#3970d4}.alert strong{font-size:12px;display:block;margin:1px 0 3px}.alert p{margin:0;color:#83909b;font-size:11px}
+.barline{height:6px;background:#edf1f4;border-radius:5px;margin-top:7px;overflow:hidden}.barline i{display:block;height:100%;background:var(--green);border-radius:5px}
+.bottomnote{font-size:10px;color:#9aa4ae;text-align:center;margin-top:22px}
+@media(max-width:1200px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.charts,.lower{grid-template-columns:1fr}}
+@media(max-width:800px){.sidebar{width:66px;padding:16px 8px}.brand{padding:0 8px 20px}.brandtext,.navlabel,.nav span:not(.ico),.subnav{display:none}.nav{justify-content:center;padding:11px 4px}.main{margin-left:66px;width:calc(100% - 66px);padding:18px 13px}.top{align-items:flex-start}.topright .search{display:none}.title{font-size:20px}.filters{gap:7px}.filterbtn{margin-left:0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-value{font-size:20px}}
+@media(max-width:460px){.kpis{grid-template-columns:1fr}.profile .usertext{display:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">✚</div><div class="brandtext">Pharma<span style="color:var(--green)">IQ</span><div style="font-size:10px;color:#9aa5b1;font-weight:500">DISTRIBUTION INTELLIGENCE</div></div></div>
+ <div class="nav active" data-page="Dashboard"><span class="ico">▦</span><span>Dashboard</span></div>
+ <div class="navlabel">BUSINESS ANALYTICS</div>
+ <div class="nav" data-page="Company Analytics"><span class="ico">▤</span><span>Company Analytics</span></div>
+ <div class="nav subnav" data-page="Company Overview">Company Overview</div>
+ <div class="nav subnav" data-page="Company Sales">Sales Performance</div>
+ <div class="nav subnav" data-page="Scheme Analysis">Scheme Analysis</div>
+ <div class="nav" data-page="Sales Analytics"><span class="ico">↗</span><span>Sales Analytics</span></div>
+ <div class="nav" data-page="Salesman Performance"><span class="ico">♙</span><span>Salesman Performance</span></div>
+ <div class="nav" data-page="Delivery Analytics"><span class="ico">▣</span><span>Delivery Analytics</span></div>
+ <div class="nav" data-page="Inventory Intelligence"><span class="ico">▥</span><span>Inventory Intelligence</span></div>
+ <div class="nav" data-page="Finance Analytics"><span class="ico">₹</span><span>Finance Analytics</span></div>
+ <div class="navlabel">WORKSPACE</div>
+ <div class="nav" data-page="Reports"><span class="ico">▧</span><span>Reports</span></div>
+ <div class="nav" data-page="Settings"><span class="ico">⚙</span><span>Settings</span></div>
+ <div style="position:absolute;bottom:16px;left:14px;right:14px;background:#f5f8f6;border-radius:9px;padding:11px;font-size:10px;color:#6c7a72"><b style="color:var(--green)">● Demo workspace</b><br>Illustrative data only</div>
+</aside>
+<main class="main">
+ <header class="top">
+  <div><div class="crumb">Workspace / <span id="crumbpage">Dashboard</span></div><div class="title" id="pagetitle">Business Overview</div></div>
+  <div class="topright"><div class="search">⌕ &nbsp; Search anything...</div><span class="demo">DEMO DATA</span><div class="profile"><div class="avatar">N</div><div class="usertext"><b style="font-size:12px">Distributor Admin</b><div style="font-size:10px;color:#8b97a2">Owner</div></div>⌄</div></div>
+ </header>
+ <div class="filters">
+  <select class="filter" id="date"><option> This Month </option><option>Today</option><option>Yesterday</option><option>Last 7 Days</option><option>Last 30 Days</option><option>Previous Month</option><option>This Financial Year</option><option>Custom Range</option></select>
+  <select class="filter" id="company"><option>All Companies</option><option>Sun Pharma</option><option>Cipla</option><option>Dr. Reddy's</option><option>Abbott</option><option>Alkem</option></select>
+  <select class="filter"><option>All Branches / Godowns</option><option>Main Godown</option><option>Branch 2</option></select>
+  <select class="filter"><option>All Territories</option><option>Solapur City</option><option>North Zone</option><option>South Zone</option></select>
+  <select class="filter"><option>All Salesmen</option><option>Rahul Patil</option><option>Ajay Shah</option><option>Imran Khan</option></select>
+  <button class="filterbtn" onclick="applyFilters()">Apply Filters ↗</button>
+ </div>
+ <div class="sectionhead"><h2>Business at a glance</h2><small>Updated: Demo snapshot · 19 Dec 2026</small></div>
+ <div class="grid kpis">
+  <div class="card"><div class="kpi-label">Net Sales <span>ⓘ</span></div><div class="kpi-value" id="sales">₹ 38.42 L</div><div class="trend">↑ 12.8% <span>vs previous period</span></div></div>
+  <div class="card"><div class="kpi-label">Gross Profit <span>ⓘ</span></div><div class="kpi-value" id="profit">₹ 4.61 L</div><div class="trend">↑ 8.4% <span>vs previous period</span></div></div>
+  <div class="card"><div class="kpi-label">Gross Margin <span>ⓘ</span></div><div class="kpi-value">12.0%</div><div class="trend down">↓ 0.3 pp <span>vs previous period</span></div></div>
+  <div class="card"><div class="kpi-label">Monthly Sales Target <span>ⓘ</span></div><div class="kpi-value">78.4%</div><div class="trend">₹ 38.42 L <span>of ₹ 49.00 L</span></div><div class="barline"><i style="width:78.4%"></i></div></div>
+  <div class="card"><div class="kpi-label">Receivables</div><div class="kpi-value">₹ 26.80 L</div><div class="trend down">₹ 7.25 L <span>overdue</span></div></div>
+  <div class="card"><div class="kpi-label">Today's Collections</div><div class="kpi-value">₹ 2.14 L</div><div class="trend">↑ 6.2% <span>vs previous day</span></div></div>
+  <div class="card"><div class="kpi-label">Stock Valuation</div><div class="kpi-value">₹ 31.65 L</div><div class="trend down">₹ 1.82 L <span>near expiry</span></div></div>
+  <div class="card"><div class="kpi-label">Active Retailers</div><div class="kpi-value">486</div><div class="trend">↑ 18 <span>this month</span></div></div>
+ </div>
+ <div class="sectionhead"><h2>Sales performance</h2><small>Net sales · INR</small></div>
+ <div class="grid charts">
+  <div class="card chartcard"><div class="charttitle">Sales trend</div><div class="chartsub">Daily sales across the selected period</div><div class="chart" id="saleschart"></div><div class="legend"><span><i class="dot" style="background:#16834a"></i>Net sales</span><span><i class="dot" style="background:#b8d9c5"></i>Previous period</span></div></div>
+  <div class="card chartcard"><div class="charttitle">Company contribution</div><div class="chartsub">Share of net sales by pharma company</div><div class="chart" id="donutchart"></div><div class="legend" style="flex-wrap:wrap"><span><i class="dot" style="background:#16834a"></i>Sun Pharma 32%</span><span><i class="dot" style="background:#3b82f6"></i>Cipla 24%</span><span><i class="dot" style="background:#f0b44b"></i>Dr. Reddy's 18%</span><span><i class="dot" style="background:#8b72cc"></i>Others 26%</span></div></div>
+ </div>
+ <div class="sectionhead"><h2>Performance & operational watch</h2><small>Prioritized business signals</small></div>
+ <div class="grid lower">
+  <div class="card tablecard"><div class="tablehead"><h3>Company performance</h3><button onclick="downloadCSV()">Export CSV ↓</button></div>
+  <div style="overflow:auto"><table id="companytable"><thead><tr><th>PHARMA COMPANY</th><th>NET SALES</th><th>GROWTH</th><th>GROSS MARGIN</th><th>TARGET</th><th>STATUS</th></tr></thead><tbody>
+  <tr><td><div class="company"><span class="mini-logo">SP</span>Sun Pharma</div></td><td>₹ 12.30 L</td><td class="positive">+15.2%</td><td>13.4%</td><td>84%</td><td><span class="pill good">On track</span></td></tr>
+  <tr><td><div class="company"><span class="mini-logo">CI</span>Cipla</div></td><td>₹ 9.21 L</td><td class="positive">+9.8%</td><td>11.8%</td><td>76%</td><td><span class="pill good">On track</span></td></tr>
+  <tr><td><div class="company"><span class="mini-logo">DR</span>Dr. Reddy's</div></td><td>₹ 6.91 L</td><td class="negative">−2.4%</td><td>12.1%</td><td>61%</td><td><span class="pill warn">Watch</span></td></tr>
+  <tr><td><div class="company"><span class="mini-logo">AB</span>Abbott</div></td><td>₹ 5.38 L</td><td class="positive">+18.1%</td><td>10.6%</td><td>91%</td><td><span class="pill good">On track</span></td></tr>
+  <tr><td><div class="company"><span class="mini-logo">AL</span>Alkem</div></td><td>₹ 4.62 L</td><td class="positive">+5.3%</td><td>12.8%</td><td>69%</td><td><span class="pill warn">Watch</span></td></tr>
+  </tbody></table></div></div>
+  <div class="card"><div class="tablehead" style="padding:0 0 17px"><h3>Actionable alerts</h3><span class="pill bad">4 alerts</span></div><div class="alertlist">
+   <div class="alert"><div class="alerticon red">!</div><div><strong>Near-expiry stock exposure</strong><p>₹ 1.82 L stock expiring within 90 days across 34 batches.</p></div></div>
+   <div class="alert"><div class="alerticon amber">₹</div><div><strong>Overdue retailer receivables</strong><p>₹ 7.25 L overdue · 42 retailer accounts need follow-up.</p></div></div>
+   <div class="alert"><div class="alerticon blue">↘</div><div><strong>Company sales below pace</strong><p>Dr. Reddy's at 61% target achievement for this month.</p></div></div>
+   <div class="alert"><div class="alerticon amber">▣</div><div><strong>Delivery reconciliation pending</strong><p>₹ 18,450 collections remain unreconciled today.</p></div></div>
+  </div></div>
+ </div>
+ <div class="sectionhead"><h2>Field & delivery snapshot</h2><small>Distributor employees · not pharma company MRs</small></div>
+ <div class="grid lower">
+  <div class="card tablecard"><div class="tablehead"><h3>Salesman performance</h3><button onclick="showPage('Salesman Performance')">View all →</button></div><div style="overflow:auto"><table><thead><tr><th>SALESMAN</th><th>SALES</th><th>TARGET ACH.</th><th>RETAILERS</th><th>COLLECTIONS</th></tr></thead><tbody>
+  <tr><td><b>Rahul Patil</b></td><td>₹ 8.42 L</td><td><span class="positive">92%</span></td><td>108</td><td>₹ 1.36 L</td></tr><tr><td><b>Ajay Shah</b></td><td>₹ 7.18 L</td><td><span class="positive">81%</span></td><td>94</td><td>₹ 1.12 L</td></tr><tr><td><b>Imran Khan</b></td><td>₹ 5.64 L</td><td><span class="negative">64%</span></td><td>82</td><td>₹ 0.87 L</td></tr></tbody></table></div></div>
+  <div class="card"><div class="tablehead" style="padding:0 0 14px"><h3>Delivery status today</h3><span class="pill good">86.7% success</span></div><div style="display:flex;gap:18px;align-items:center"><div style="font-size:30px;font-weight:760;color:var(--green)">312 <span style="font-size:12px;color:#8b97a2;font-weight:500">/ 360</span></div><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:11px;color:#758391"><span>Delivered</span><b>312</b></div><div class="barline"><i style="width:86.7%"></i></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#758391;margin-top:10px"><span>Pending</span><b>36</b></div><div class="barline"><i style="width:10%;background:#e5b04b"></i></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#758391;margin-top:10px"><span>Failed</span><b>12</b></div><div class="barline"><i style="width:3.3%;background:#d95353"></i></div></div></div></div>
+ </div>
+ <div class="bottomnote">PharmaIQ · Business Intelligence Dashboard prototype · Demo figures are illustrative and not actual business records.</div>
+</main></div>
+<script>
+function svgChart(){
+ const vals=[22,28,25,34,31,39,35,44,40,48,42,54,49,58,51,62,57,68,61,72,66,76,70,82,75,88,79,91,84,96];
+ const prev=vals.map((v,i)=>v*(.78+((i%5)*.025)));
+ let w=720,h=250, left=42,right=10,top=12,bottom=28;
+ const x=i=>left+i*(w-left-right)/(vals.length-1), y=v=>top+(100-v)*(h-top-bottom)/100;
+ let path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+ let area=path(vals)+` L${x(vals.length-1)},${h-bottom} L${x(0)},${h-bottom} Z`;
+ let grid=[20,40,60,80,100].map(v=>`<line x1="${left}" y1="${y(v)}" x2="${w-right}" y2="${y(v)}" stroke="#edf1f4"/><text x="0" y="${y(v)+4}" font-size="10" fill="#9aa5b1">${v}k</text>`).join('');
+ let labels=[0,6,12,18,24,29].map(i=>`<text x="${x(i)}" y="${h-5}" text-anchor="middle" font-size="10" fill="#9aa5b1">${['1 Dec','7 Dec','13 Dec','19 Dec','25 Dec','30 Dec'][[0,6,12,18,24,29].indexOf(i)]}</text>`).join('');
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${grid}${labels}<path d="${path(prev)}" fill="none" stroke="#b8d9c5" stroke-width="2" stroke-dasharray="4 4"/><path d="${area}" fill="#16834a" opacity=".08"/><path d="${path(vals)}" fill="none" stroke="#16834a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function donut(){let c=[32,24,18,26],colors=['#16834a','#3b82f6','#f0b44b','#8b72cc'],start=-90;let paths=c.map((v,i)=>{let end=start+v*3.6,rad=90,cx=180,cy=125;let p=(a)=>[cx+rad*Math.cos(a*Math.PI/180),cy+rad*Math.sin(a*Math.PI/180)];let a=p(start),b=p(end);let d=`M ${cx} ${cy} L ${a[0]} ${a[1]} A ${rad} ${rad} 0 ${v>50?1:0} 1 ${b[0]} ${b[1]} Z`;start=end;return `<path d="${d}" fill="${colors[i]}" stroke="white" stroke-width="3"/>`}).join('');return `<svg viewBox="0 0 360 250"><g>${paths}</g><circle cx="180" cy="125" r="54" fill="white"/><text x="180" y="120" text-anchor="middle" font-size="11" fill="#84909b">Net sales</text><text x="180" y="143" text-anchor="middle" font-size="21" font-weight="750" fill="#17212b">₹38.42L</text></svg>`}
+document.getElementById('saleschart').innerHTML=svgChart();document.getElementById('donutchart').innerHTML=donut();
+function applyFilters(){let c=document.getElementById('company').value,d=document.getElementById('date').value;document.querySelector('.sectionhead small').textContent='Filtered view: '+d+' · '+c+' (demo values)';if(c!=='All Companies'){document.getElementById('sales').textContent=c==='Sun Pharma'?'₹ 12.30 L':c==='Cipla'?'₹ 9.21 L':c==="Dr. Reddy's"?'₹ 6.91 L':c==='Abbott'?'₹ 5.38 L':'₹ 4.62 L';document.getElementById('profit').textContent='Demo subset';}else{document.getElementById('sales').textContent='₹ 38.42 L';document.getElementById('profit').textContent='₹ 4.61 L';}}
+function showPage(p){document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===p));document.getElementById('crumbpage').textContent=p;document.getElementById('pagetitle').textContent=p==='Dashboard'?'Business Overview':p;document.querySelector('.sectionhead h2').textContent=p==='Dashboard'?'Business at a glance':p+' overview';}
+document.querySelectorAll('.nav[data-page]').forEach(n=>n.addEventListener('click',()=>showPage(n.dataset.page)));
+function downloadCSV(){let rows=[['Company','Net Sales','Growth','Gross Margin','Target Achievement'],['Sun Pharma','12.30 L','15.2%','13.4%','84%'],['Cipla','9.21 L','9.8%','11.8%','76%'],["Dr. Reddy's",'6.91 L','-2.4%','12.1%','61%'],['Abbott','5.38 L','18.1%','10.6%','91%'],['Alkem','4.62 L','5.3%','12.8%','69%']];let csv=rows.map(r=>r.map(v=>'"'+v.replace(/"/g,'""')+'"').join(',')).join('\\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='company-performance-demo.csv';a.click();}
+</script>
+</body></html>
